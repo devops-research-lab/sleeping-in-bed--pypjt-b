@@ -17,7 +17,7 @@ jobs:
       run: "semantic-release > semantic-release.log || true\ncat semantic-release.log\n\nVERSION=$(grep -oP '\\bPublished release \\K[0-9]+\\.[0-9]+\\.[0-9]+' semantic-release.log || echo \"\")\nrm -f semantic-release.log\n\nif [[ -n \"$VERSION\" ]]; then\n  echo \"Found new version: $VERSION\"\n  echo \"new_version=$VERSION\" >> $GITHUB_OUTPUT\nelse\n  echo \"No new version published or version not found in log.\"\n  echo \"new_version=\" >> $GITHUB_OUTPUT # Ensure output is set even if empty\nfi\n"
     - name: Set up Python
       if: steps.semantic.outputs.new_version != ''
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: '3.12'
     - name: Update files with new version using Python
